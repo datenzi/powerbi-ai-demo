@@ -378,21 +378,28 @@ def step_after_pages():
     capture_pages("after")
 
 
+def tip_button(title):
+    """The Close button that belongs to one of Power BI's own tips, or None if the tip is gone."""
+    heading = None
+    for item in main_window().descendants():
+        info = item.element_info
+        if info.control_type == "Text" and info.name == title and item.is_visible():
+            heading = item.rectangle()
+        elif heading and info.control_type == "Button" and info.name == "Close":
+            spot = item.rectangle()
+            return item if abs(spot.left - heading.left) < 450 and abs(spot.top - heading.top) < 80 else None
+    return None
+
+
 def close_tips():
-    """Close Power BI's own green and grey tips, using the Close button that belongs to each tip."""
     for title in ("Optimize your report for mobile", "Collaborate and share"):
-        waiting = None
-        for item in main_window().descendants():
-            info = item.element_info
-            if info.control_type == "Text" and info.name == title and item.is_visible():
-                waiting = item.rectangle()
-            elif waiting and info.control_type == "Button" and info.name == "Close":
-                spot = item.rectangle()
-                if abs(spot.left - waiting.left) < 450 and abs(spot.top - waiting.top) < 80:
-                    log(f"  closing tip {title!r}")
-                    item.click_input()
-                    time.sleep(2)
+        for way in ("click", "invoke", "click"):
+            button = tip_button(title)
+            if not button:
                 break
+            log(f"  closing tip {title!r} by {way}")
+            button.click_input() if way == "click" else button.invoke()
+            time.sleep(3)
 
 
 def step_show_page():
@@ -402,14 +409,14 @@ def step_show_page():
         dismiss_popups()
         click_containing(["district monthly sales"], timeout=20)
         time.sleep(5)
-        texts = {i.element_info.name for i in main_window().descendants(control_type="Text")}
-        if "Valery Ushakov" in " ".join(t for t in texts if t) or "FD - 01" in texts:
+        if any(i.element_info.name == "FD - 01" for i in main_window().descendants()):
             break
     else:
         raise RuntimeError("The District Monthly Sales page did not open")
     ctypes.windll.user32.SetCursorPos(1500, 990)
     close_tips()
-    time.sleep(12)
+    ctypes.windll.user32.SetCursorPos(1500, 990)
+    time.sleep(14)
 
 
 def step_query():
