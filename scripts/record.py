@@ -24,6 +24,7 @@ PROJECT = Path(r"C:\demo\Store_Sales")
 PBIX = Path(r"C:\demo\Store_Sales.pbix")
 EXE = Path(r"C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe")
 BRIDGE = ["cmd", "/c", "npx", "--no-install", "powerbi-desktop"]
+PAGE = "ReportSection5a077c50c8d149e8746d"
 QUERY = "EVALUATE ROW(\"v\", [Sales growth])"
 NUISANCES = ("No thanks", "Not now", "Skip", "Maybe later", "Got it", "Cancel", "Close")
 started = time.time()
@@ -329,14 +330,18 @@ def step_save_project():
 
 
 def capture_pages(folder):
-    """Ask Power BI Desktop for a picture of every page, declining the sign-in box if it returns."""
-    for attempt in range(5):
+    """Ask Power BI Desktop for a picture of the redesigned page, declining the sign-in box if it returns.
+
+    The other two pages hold Azure Maps visuals and are not part of this demo, so they are left alone.
+    """
+    (OUT / folder).mkdir(parents=True, exist_ok=True)
+    for _ in range(4):
         dismiss_popups()
-        if bridge("screenshot-all", "--output-dir", str(OUT / folder), "--settle", "4000",
+        if bridge("screenshot", PAGE, "--output", str(OUT / folder / "district-monthly-sales.png"),
                   "--wait-seconds", "20").returncode == 0:
             return
         time.sleep(3)
-    raise RuntimeError(f"Could not capture every page ({folder})")
+    raise RuntimeError(f"Could not capture the page ({folder})")
 
 
 def step_before_pages():
@@ -392,10 +397,10 @@ def step_query():
         raise RuntimeError("The new measure did not return a value")
 
 
-STEPS = [("open original", step_open), ("show original page", step_show_page), ("save as project", step_save_project), ("original pages", step_before_pages),
-         ("edit as code", step_edit), ("reopen project", step_reopen), ("redesigned pages", step_after_pages),
+STEPS = [("open original", step_open), ("show original page", step_show_page), ("save as project", step_save_project), ("original page", step_before_pages),
+         ("edit as code", step_edit), ("reopen project", step_reopen), ("redesigned page", step_after_pages),
          ("show redesigned page", step_show_page), ("query new measure", step_query)]
-NEEDS_PROJECT = {"original pages", "edit as code", "reopen project", "redesigned pages", "show redesigned page", "query new measure"}
+NEEDS_PROJECT = {"original page", "edit as code", "reopen project", "redesigned page", "show redesigned page", "query new measure"}
 
 
 def main():
