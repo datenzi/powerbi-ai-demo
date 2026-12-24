@@ -25,7 +25,7 @@ PBIX = Path(r"C:\demo\Store_Sales.pbix")
 EXE = Path(r"C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe")
 BRIDGE = ["cmd", "/c", "npx", "--no-install", "powerbi-desktop"]
 QUERY = "EVALUATE ROW(\"v\", [Sales growth])"
-NUISANCES = ("No thanks", "Not now", "Skip", "Maybe later", "Got it", "Close", "Cancel")
+NUISANCES = ("No thanks", "Not now", "Skip", "Maybe later", "Got it", "Cancel", "Close")
 started = time.time()
 results = {"steps": [], "marks": []}
 
@@ -124,7 +124,7 @@ def find(names, types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink",
     raise RuntimeError(f"Could not find any of {names} on screen")
 
 
-def describe_screen(limit=60):
+def describe_screen(limit=140):
     """Print the windows and named controls on screen, so a failure can be understood from the log."""
     for window in desktop_windows():
         try:
@@ -162,7 +162,7 @@ def open_report(path, settle=20):
             last = text
         if ready:
             break
-        if time.time() - begin > 60 * (described + 1) and described < 3:
+        if time.time() - begin > 60 * (described + 1) and described < 1:
             described += 1
             describe_screen()
     else:
@@ -175,19 +175,31 @@ def open_report(path, settle=20):
 
 
 def dismiss_popups():
-    """Close sign-in and welcome windows. The report itself is never touched."""
+    """Decline sign-in and welcome boxes. Only buttons inside a box are pressed, never the main window's own."""
     for _ in range(3):
         main = main_window()
-        try:
-            button = find(NUISANCES, types=("Button",), timeout=1)
-        except RuntimeError:
+        if not main:
             return
-        if button.element_info.name in ("Close", "Cancel") and main and \
-                button.top_level_parent().handle == main.handle:
-            return  # never press the main window's own close button
-        log(f"closing pop-up with {button.element_info.name!r} in {button.top_level_parent().window_text()!r}")
-        button.click_input()
-        time.sleep(3)
+        boxes = [w for w in desktop_windows() if w.handle != main.handle]
+        boxes += [i for i in main.descendants(control_type="Window")]
+        pressed = False
+        for box in boxes:
+            try:
+                buttons = {b.element_info.name: b for b in box.descendants(control_type="Button") if b.is_visible()}
+            except Exception:
+                continue
+            title = (box.window_text() or "").lower()
+            optional = any(word in title for word in ("email", "sign in", "welcome", "get started", "what's new"))
+            # Cancel and Close are pressed only on sign-in and welcome boxes, never on progress or save boxes.
+            name = next((n for n in NUISANCES if n in buttons and (optional or n not in ("Cancel", "Close"))), None)
+            if name:
+                log(f"closing pop-up {box.window_text()!r} with {name!r}")
+                buttons[name].click_input()
+                pressed = True
+                time.sleep(4)
+                break
+        if not pressed:
+            return
 
 
 def close_desktop():
@@ -201,6 +213,11 @@ def step_open():
     open_report(PBIX)
 
 
+def save_dialogs():
+    owned = {w.element_info.process_id for w in desktop_windows()}
+    return [d for d in Desktop(backend="win32").windows(class_name="#32770") if d.process_id() in owned]
+
+
 def step_save_project():
     PROJECT.mkdir(parents=True, exist_ok=True)
     find(["File"]).click_input()
@@ -209,12 +226,12 @@ def step_save_project():
     find(["Save as"]).click_input()
     time.sleep(4)
     snapshot("save-as")
-    dialogs = Desktop(backend="win32").windows(class_name="#32770")
+    dialogs = save_dialogs()
     if not dialogs:
         find(["Browse this device", "Browse", "This device"]).click_input()
         time.sleep(4)
         snapshot("save-as-browse")
-        dialogs = Desktop(backend="win32").windows(class_name="#32770")
+        dialogs = save_dialogs()
     if not dialogs:
         raise RuntimeError("The Windows save dialog did not appear")
     dialog = Desktop(backend="win32").window(handle=dialogs[0].handle)
