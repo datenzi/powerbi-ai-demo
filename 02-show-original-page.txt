@@ -1,0 +1,998 @@
+## 'Taskbar' [Shell_TrayWnd]
+Button | 'Start' | StartButton
+Button | 'Search' | SearchButton
+Text | 'Search' | SearchBoxTextBlock
+Button | 'Task View' | TaskViewButton
+Button | 'File Explorer pinned' | Appid: Microsoft.Windows.Explorer
+Button | 'Microsoft Edge pinned' | Appid: MSEdge
+Button | 'Terminal - 1 running window' | Appid: Microsoft.WindowsTerminal_8wekyb3d8bbwe!App
+Button | 'Power BI Desktop - 1 running window' | Appid: {6D809377-6AF0-444B-8957-A3773F02200E}\Microsoft Power BI Desktop\bin\PBIDesktop.exe
+Button | 'Show Hidden Icons' | SystemTrayIcon
+Button | 'Azure Arc' | NotifyItemIcon
+Button | 'Network Network\nInternet access\n\nEthernet 4\nNo internet access' | SystemTrayIcon
+Button | 'Volume No audio device is installed' | SystemTrayIcon
+Button | 'Clock 12:20 PM\n\u200e12/\u200e24/\u200e2026' | SystemTrayIcon
+Button | 'Notifications No new notifications (Do not disturb on)' | SystemTrayIcon
+Button | 'Show Desktop' | SystemTrayIcon
+## 'Store_Sales' [WindowsForms10.Window.8.app.0.1a7c885_r6_ad1]
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/reportView.html' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/reportView.html - Web content' | 
+ToolBar | 'Store_Sales' | 
+Button | 'Save' | save
+Button | 'Undo' | undo
+Button | 'Redo' | redo
+Button | 'Store_Sales Last saved: Today at 12:18 PM' | 
+Text | 'Store_Sales' | 
+Edit | 'Search' | TellMe-SearchBox
+Text | '0 Suggestions available,' | 
+Button | 'Settings' | titlebar-settings-button
+Button | 'Using light theme' | titlebar-theme-button
+Button | 'Sign in' | 
+Button | 'Minimize' | 
+Button | 'Maximize' | 
+Button | 'Close' | 
+TabItem | 'File' | Ribbon-file
+Group | 'Ribbon tabs' | tablist
+TabItem | 'Home' | home
+TabItem | 'Insert' | insert
+TabItem | 'Modeling' | modeling
+TabItem | 'Design' | design
+TabItem | 'View' | view
+TabItem | 'Optimize' | optimize
+TabItem | 'Help' | help
+Button | 'Share' | odspShareFlyout
+Text | 'Share' | 
+Text | "Share this document, and see who it's shared with." | 
+Group | 'Clipboard' | clipboardGroupMlr-group
+Button | 'Paste' | paste
+Button | 'Cut' | cut
+Button | 'Copy' | copy
+Button | 'Format painter' | formatPainter
+Text | 'Format painter' | 
+Text | 'Like the formatting of something in your document? Use Format painter to apply that look to other content. 1. Select con' | 
+Text | 'Clipboard' | 
+Group | 'Data' | dataGroup-group
+Button | 'Get data' | 
+Button | 'Get data' | 
+Button | 'Get data' | 
+Text | 'Get' | 
+Text | 'data' | 
+Button | 'Excel workbook' | getDataExcel
+Button | 'OneLake \u200b\u200bcatalog' | 
+Button | 'OneLake \u200b\u200bcatalog' | 
+Button | 'OneLake catalog' | 
+Text | 'OneLake' | 
+Text | 'catalog' | 
+Button | 'SQL Server' | getDataSQL
+Button | 'Enter data' | enterData
+Button | 'Dataverse' | getDataDataverse
+Button | 'Recent sources' | getDataRecent
+Text | 'Recent' | 
+Text | 'sources' | 
+Text | 'Manage and connect to recent sources.' | 
+Text | 'Data' | 
+Group | 'Queries' | queriesGroup-group
+Button | 'Transform data' | 
+Button | 'Transform data' | 
+Button | 'Transform data' | 
+Text | 'Transform' | 
+Text | 'data' | 
+Button | 'Refresh' | 
+Button | 'Refresh' | 
+Button | 'Refresh' | 
+Text | 'Refresh' | 
+Text | 'Queries' | 
+Group | 'Insert' | insertGroup-group
+Button | 'New visual' | insertVisual
+Button | 'Text box' | insertTextbox
+Button | 'More visuals' | 
+Button | 'More visuals' | 
+Button | 'More visuals' | 
+Text | 'More' | 
+Text | 'visuals' | 
+Text | 'Insert' | 
+Group | 'Calculations' | homeCalculationsGroup-group
+Button | 'New visual calculation' | 
+Button | 'New visual calculation' | 
+Button | 'New visual calculation' | 
+Text | 'New visual' | 
+Text | 'calculation' | 
+Button | 'New measure' | newMeasure
+Button | 'Quick measure' | newQuickMeasure
+Text | 'Calculations' | 
+Group | 'Sensitivity' | informationProtectionGroup-group
+Button | 'Sensitivity' | classifyFlyout
+Text | 'Sensitivity' | 
+Text | 'Apply a label to classify the sensitivity of your report and protect its content.' | 
+Text | 'Sensitivity' | 
+Group | 'Share' | shareGroup-group
+Button | 'Publish' | publish
+Text | 'Share' | 
+Group | 'Copilot' | copilotGroup-group
+Button | 'Prep data for AI' | copilotToolingDialog
+Button | 'Copilot' | copilotPane
+Text | 'Copilot' | 
+Button | 'Switch ribbons' | RibbonModeToggle
+TabItem | 'Report view' | 
+TabItem | 'Table view' | 
+TabItem | 'Model view' | 
+TabItem | 'DAX query view' | 
+TabItem | 'TMDL View' | 
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Button | 'Sign in' | 
+Button | 'Expand' | 
+ListItem | 'Show keyboard shortcuts' | 
+Button | 'Show keyboard shortcuts' | 
+ListItem | 'Show screen reader tips' | 
+Hyperlink | 'Show screen reader tips (opens in new tab)' | 
+ListItem | 'Skip to main content' | 
+Button | 'Skip to main content' | 
+Group | 'Power BI Report' | 
+Text | 'Power BI Report' | defaultTitle
+Group | 'Store Sales Report District Monthly Sales ' | 
+Text | 'Store Sales Report' | 
+Text | 'District Monthly Sales' | 
+Group | 'Card' | 
+DataItem | 'FD - 01 FD - 02 FD - 03' | 
+DataItem | 'FD - 01' | 
+Group | 'FD - 01' | 
+DataItem | 'This Year Sales, $3,841,281 card' | 
+DataItem | 'This Year Sales, $3,841,281 card' | 
+Button | 'This Year Sales, $3,841,281 card' | 
+Text | 'This Year Sales' | 
+DataItem | 'FD - 02' | 
+Group | 'FD - 02' | 
+DataItem | 'This Year Sales, $3,717,414 card' | 
+DataItem | 'This Year Sales, $3,717,414 card' | 
+Button | 'This Year Sales, $3,717,414 card' | 
+Text | 'This Year Sales' | 
+DataItem | 'FD - 03' | 
+Group | 'FD - 03' | 
+DataItem | 'This Year Sales, $3,804,313 card' | 
+DataItem | 'This Year Sales, $3,804,313 card' | 
+Button | 'This Year Sales, $3,804,313 card' | 
+Text | 'This Year Sales' | 
+DataItem | 'FD - 04 LI - 01 LI - 02' | 
+DataItem | 'FD - 04' | 
+Group | 'FD - 04' | 
+DataItem | 'This Year Sales, $4,295,100 card' | 
+DataItem | 'This Year Sales, $4,295,100 card' | 
+Button | 'This Year Sales, $4,295,100 card' | 
+Text | 'This Year Sales' | 
+DataItem | 'LI - 01' | 
+Group | 'LI - 01' | 
+DataItem | 'This Year Sales, $1,122,000 card' | 
+DataItem | 'This Year Sales, $1,122,000 card' | 
+Button | 'This Year Sales, $1,122,000 card' | 
+Text | 'This Year Sales' | 
+DataItem | 'LI - 02' | 
+Group | 'LI - 02' | 
+DataItem | 'This Year Sales, $1,054,491 card' | 
+DataItem | 'This Year Sales, $1,054,491 card' | 
+Button | 'This Year Sales, $1,054,491 card' | 
+Text | 'This Year Sales' | 
+DataItem | 'LI - 03 LI - 04 LI - 05' | 
+DataItem | 'LI - 03' | 
+Group | 'LI - 03' | 
+DataItem | 'This Year Sales, $1,412,425 card' | 
+DataItem | 'This Year Sales, $1,412,425 card' | 
+Button | 'This Year Sales, $1,412,425 card' | 
+Text | 'This Year Sales' | 
+DataItem | 'LI - 04' | 
+Group | 'LI - 04' | 
+DataItem | 'This Year Sales, $1,470,834 card' | 
+DataItem | 'This Year Sales, $1,470,834 card' | 
+Button | 'This Year Sales, $1,470,834 card' | 
+Text | 'This Year Sales' | 
+DataItem | 'LI - 05' | 
+Group | 'LI - 05' | 
+DataItem | 'This Year Sales, $1,334,093 card' | 
+DataItem | 'This Year Sales, $1,334,093 card' | 
+Button | 'This Year Sales, $1,334,093 card' | 
+Text | 'This Year Sales' | 
+Group | 'This Year Sales and Last Year Sales by Fiscal Quarter and Fiscal Month ' | 
+Text | 'This Year Sales and Last Year Sales' | 
+Text | 'by Fiscal Quarter and Fiscal Month' | 
+Group | '$2M' | 
+Text | '$2M' | 
+Group | '$3M' | 
+Text | '$3M' | 
+Group | '$4M' | 
+Text | '$4M' | 
+Group | 'Fiscal Month' | 
+List | 'Fiscal Month' | 
+Group | 'Jan' | 
+Text | 'Jan' | 
+Group | 'Feb' | 
+Text | 'Feb' | 
+Group | 'Mar' | 
+Text | 'Mar' | 
+Group | 'Apr' | 
+Text | 'Apr' | 
+Group | 'May' | 
+Text | 'May' | 
+Group | 'Jun' | 
+Text | 'Jun' | 
+Group | 'Jul' | 
+Text | 'Jul' | 
+Group | 'Aug' | 
+Text | 'Aug' | 
+List | 'Fiscal Month' | 
+Group | 'FQ1' | 
+Text | 'FQ1' | 
+Group | 'FQ2' | 
+Text | 'FQ2' | 
+Group | 'FQ3' | 
+Text | 'FQ3' | 
+List | 'Forecast area' | 
+List | 'Plot area' | 
+ListItem | 'Fiscal Quarter Fiscal Month FQ1 Jan. This Year Sales $1,683,281.' | 
+Text | '$1.7M' | 
+Text | '-21%' | 
+Text | '$3.2M' | 
+Text | '-9%' | 
+Text | '$3.7M' | 
+Text | '34%' | 
+Text | '$2.7M' | 
+Text | '-21%' | 
+Text | '$2.3M' | 
+Text | '-28%' | 
+Text | '$3.1M' | 
+Text | '6%' | 
+Text | '$2.6M' | 
+Text | '0%' | 
+Text | '$2.8M' | 
+Text | '6%' | 
+List | 'Series labels' | 
+Group | 'Legend' | 
+List | 'Legend' | 
+ListItem | 'This Year Sales' | 
+Image | 'This Year Sales' | 
+ListItem | 'Last Year Sales' | 
+Image | 'Last Year Sales' | 
+Group | 'Sales in context of the year over year variance by district and individual store ' | 
+Text | 'Sales in context of the year over year variance' | 
+Text | 'by district and individual store' | 
+Group | 'Name' | 
+List | 'Name' | 
+Group | 'Newnan Lindseys' | 
+Text | 'Newnan Lindseys' | 
+Group | 'Knoxville Lindseys' | 
+Text | 'Knoxville Lindseys' | 
+Group | 'Johnson City Lindseys' | 
+Text | 'Johnson City Lindseys' | 
+Group | 'Gallatin Lindseys' | 
+Text | 'Gallatin Lindseys' | 
+Group | 'Ft. Oglethorpe Lindseys' | 
+Text | 'Ft. Oglethorpe Lindseys' | 
+Group | 'Elizabethtown Lindseys' | 
+Text | 'Elizabethtown Lindseys' | 
+Group | 'Duluth Lindseys' | 
+Text | 'Duluth Lindseys' | 
+Group | 'Cookeville Lindseys' | 
+Text | 'Cookeville Lindseys' | 
+Group | 'Chattanooga Lindseys' | 
+Text | 'Chattanooga Lindseys' | 
+Group | 'Cartersville Lindseys' | 
+Text | 'Cartersville Lindseys' | 
+Group | 'Buford Lindseys' | 
+Text | 'Buford Lindseys' | 
+Group | 'Bowling Green Lindseys' | 
+Text | 'Bowling Green Lindseys' | 
+Group | 'Augusta Lindseys' | 
+Text | 'Augusta Lindseys' | 
+Group | 'Athens Lindseys' | 
+Text | 'Athens Lindseys' | 
+Group | 'Winston-Salem Lindseys' | 
+Text | 'Winston-Salem Lindseys' | 
+List | 'Name' | 
+Group | 'LI - 05' | 
+Text | 'LI - 05' | 
+Group | 'LI - 04' | 
+Text | 'L…' | 
+Group | 'Plot area' | 
+List | 'Sales' | 
+ListItem | '167617.43000000008' | 
+ListItem | '108728.54999999994' | 
+ListItem | '205439.14999999985' | 
+ListItem | '275376.2499999968' | 
+ListItem | '131888.07' | 
+ListItem | '204000.1499999997' | 
+ListItem | '233474.4699999997' | 
+ListItem | '226770.52999999945' | 
+ListItem | '252717.6299999992' | 
+ListItem | '209360.1999999998' | 
+ListItem | '176216.49' | 
+ListItem | '165111.28000000023' | 
+ListItem | '176695.70999999988' | 
+ListItem | '187489.18000000023' | 
+ListItem | '173898.0499999995' | 
+Text | '$0.17M' | 
+Text | '$0.11M' | 
+Text | '$0.21M' | 
+Text | '$0.28M' | 
+Text | '$0.13M' | 
+Text | '$0.20M' | 
+Text | '$0.23M' | 
+Text | '$0.23M' | 
+Text | '$0.25M' | 
+Text | '$0.21M' | 
+Text | '$0.18M' | 
+Text | '$0.17M' | 
+Text | '$0.18M' | 
+Text | '$0.19M' | 
+Text | '$0.17M' | 
+List | 'Series labels' | 
+Group | 'Legend Total Sales Var %' | 
+List | 'Legend' | 
+Image | 'Lowest value -29.69%, Middle value 0.00%, Highest value 146.62%' | 
+Group | '-29.69%' | 
+Text | '-29.69%' | 
+Group | '0.00%' | 
+Text | '0.00%' | 
+Group | '146.62%' | 
+Text | '146.62%' | 
+Text | 'Total Sales Var %' | 
+Text | 'Tip:' | 
+Text | ' Hold down CTRL to keep keep selections on multiple visuals.' | 
+Text | '\ue71c' | 
+Text | 'Filters' | outspace-pane-title
+Button | 'Collapse or expand the filter pane while editing. This also determines how report readers see it' | 
+Button | 'Desktop layout' | 
+Image | 'Desktop layout' | 
+Button | 'Mobile layout' | 
+Image | 'Mobile layout' | 
+Button | 'Previous pages' | 
+Button | 'Next pages' | 
+TabItem | 'Report landing page Mobile optimized Store Sales Overview' | 
+Image | 'Report landing page' | 
+Image | 'Mobile optimized' | 
+TabItem | 'Mobile optimized District Monthly Sales' | 
+Image | 'Mobile optimized' | 
+TabItem | 'Mobile optimized New Stores' | 
+Image | 'Mobile optimized' | 
+Button | 'New page' | 
+Button | 'Visualizations' | 
+Text | 'Visualizations' | 
+Text | 'Build visual' | 
+TabItem | 'Build visual' | 
+TabItem | 'Format page' | 
+TabItem | 'Theme' | 
+List | 'All visual types' | 
+ListItem | 'Stacked bar chart' | 
+ListItem | 'Stacked column chart' | 
+ListItem | 'Clustered bar chart' | 
+ListItem | 'Clustered column chart' | 
+ListItem | '100% Stacked bar chart' | 
+ListItem | '100% Stacked column chart' | 
+ListItem | 'Line chart' | 
+ListItem | 'Area chart' | 
+ListItem | 'Stacked area chart' | 
+ListItem | '100% Stacked area chart' | 
+ListItem | 'Line and stacked column chart' | 
+ListItem | 'Line and clustered column chart' | 
+ListItem | 'Ribbon chart' | 
+ListItem | 'Waterfall chart' | 
+ListItem | 'Funnel' | 
+ListItem | 'Scatter chart' | 
+ListItem | 'Pie chart' | 
+ListItem | 'Donut chart' | 
+ListItem | 'Treemap' | 
+ListItem | 'Map' | 
+ListItem | 'Filled map' | 
+ListItem | 'Shape map' | 
+ListItem | 'Azure Maps' | 
+ListItem | 'Gauge' | 
+ListItem | 'Card' | 
+ListItem | 'KPI' | 
+ListItem | 'Slicer' | 
+ListItem | 'Table' | 
+ListItem | 'Matrix' | 
+ListItem | 'R script visual' | 
+ListItem | 'Python visual' | 
+ListItem | 'Key influencers' | 
+ListItem | 'Decomposition tree' | 
+ListItem | 'Narrative' | 
+ListItem | 'Goals (Preview)' | 
+ListItem | 'Gantt chart (Preview)' | 
+ListItem | 'Paginated report' | 
+ListItem | 'Button slicer' | 
+ListItem | 'List slicer' | 
+ListItem | 'Input slicer' | 
+ListItem | 'Image' | 
+ListItem | 'ArcGIS for Power BI' | 
+ListItem | 'Power Apps for Power BI' | 
+ListItem | 'Power Automate for Power BI' | 
+ListItem | 'Get more visuals' | 
+ListItem | 'ValuesAdd data fields here' | 
+Text | 'Values' | 
+ListItem | 'No data fields added. Add data fields here' | 
+Text | 'Drill through' | 
+Text | 'Cross-report' | 
+Button | 'Cross-report' | pbi-toggle-button-2-input
+Text | 'Off' | 
+Text | 'Keep all filters' | 
+Button | 'Keep all filters' | pbi-toggle-button-1-input
+Text | 'On' | 
+Text | 'Add drill-through fields here' | 
+Button | 'Data' | 
+Text | 'Data' | 
+Group | 'Search' | 
+Edit | 'Search' | 
+TreeItem | 'Measure Group Table Sales' | 
+Button | 'Sales' | 
+Button | 'More options' | 
+TreeItem | 'Calculated Table Date' | 
+Button | 'Date' | 
+Button | 'More options' | 
+TreeItem | 'Table District' | 
+Button | 'District' | 
+Button | 'More options' | 
+TreeItem | 'Table Item' | 
+Button | 'Item' | 
+Button | 'More options' | 
+TreeItem | 'Table Store' | 
+Button | 'Store' | 
+Button | 'More options' | 
+Text | 'Page 2 of 3' | 
+Text | '\ue80f' | 
+Text | 'Report landing page: Store Sales Overview' | 
+Button | 'Zoom Out' | zoomOutButton
+Button | 'Zoom In' | zoomInButton
+Button | 'Zoom level. Click to open the Zoom dialog box' | zoomValueButton
+Button | 'Fit to page' | fitToPageButton
+Text | 'Power BI Desktop' | 
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Text | '5 results. Report Zoomed To 75%. Optimize your report for mobile. Make it easy for your team to read and explore your da' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/dataExploreView.html' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/dataExploreView.html - Web content' | 
+ToolBar | 'Store_Sales' | 
+Button | 'Save' | save
+Button | 'Undo' | undo
+Button | 'Redo' | redo
+Button | 'Store_Sales Last saved: Today at 12:18 PM' | 
+Text | 'Store_Sales' | 
+Edit | 'Search' | TellMe-SearchBox
+Text | '0 Suggestions available,' | 
+Button | 'Settings' | titlebar-settings-button
+Button | 'Using light theme' | titlebar-theme-button
+Button | 'Sign in' | 
+Button | 'Minimize' | 
+Button | 'Maximize' | 
+Button | 'Close' | 
+TabItem | 'File' | Ribbon-file
+Group | 'Ribbon tabs' | tablist
+TabItem | 'Home' | home
+TabItem | 'Help' | help
+Button | 'Share' | odspShareFlyout
+Text | 'Share' | 
+Text | "Share this document, and see who it's shared with." | 
+Group | 'Clipboard' | clipboardGroupMlr-group
+Button | 'Paste' | paste
+Button | 'Cut' | cut
+Button | 'Copy' | copy
+Text | 'Clipboard' | 
+Group | 'Data' | dataGroup-group
+Button | 'Get data' | 
+Button | 'Get data' | 
+Button | 'Get data' | 
+Text | 'Get' | 
+Text | 'data' | 
+Button | 'Excel workbook' | getDataExcel
+Button | 'OneLake \u200b\u200bcatalog' | 
+Button | 'OneLake \u200b\u200bcatalog' | 
+Button | 'OneLake catalog' | 
+Text | 'OneLake' | 
+Text | 'catalog' | 
+Button | 'SQL Server' | getDataSQL
+Button | 'Enter data' | enterData
+Button | 'Dataverse' | getDataDataverse
+Button | 'Recent sources' | getDataRecent
+Text | 'Recent' | 
+Text | 'sources' | 
+Text | 'Manage and connect to recent sources.' | 
+Text | 'Data' | 
+Group | 'Queries' | queriesGroup-group
+Button | 'Transform data' | 
+Button | 'Transform data' | 
+Button | 'Transform data' | 
+Text | 'Transform' | 
+Text | 'data' | 
+Button | 'Refresh' | 
+Button | 'Refresh' | 
+Button | 'Refresh' | 
+Text | 'Refresh' | 
+Text | 'Queries' | 
+Group | 'Relationships' | relationshipsSection-group
+Button | 'Manage relationships' | manageRelationships
+Text | 'Relationships' | 
+Group | 'Calculations' | calculationsSection-group
+Button | 'New measure' | newMeasure
+Button | 'Quick measure' | newQuickMeasure
+Button | 'New column' | newCalcColumn
+Button | 'New table' | newCalcTable
+Text | 'Calculations' | 
+Group | 'Security' | securitySection-group
+Button | 'Manage roles' | manageRoles
+Button | 'View as' | viewAsRole
+Text | 'Security' | 
+Group | 'Sensitivity' | informationProtectionGroup-group
+Button | 'Sensitivity' | classifyFlyout
+Text | 'Sensitivity' | 
+Text | 'Apply a label to classify the sensitivity of your report and protect its content.' | 
+Text | 'Sensitivity' | 
+Group | 'Share' | shareGroup-group
+Button | 'Publish' | publish
+Text | 'Share' | 
+Button | 'Switch ribbons' | RibbonModeToggle
+TabItem | 'Report view' | 
+TabItem | 'Table view' | 
+TabItem | 'Model view' | 
+TabItem | 'DAX query view' | 
+TabItem | 'TMDL View' | 
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Button | 'Sign in' | 
+Button | 'Expand' | 
+Group | 'Formula bar' | 
+Button | 'Expand to full page' | 
+Button | 'Cancel' | 
+Button | 'Commit' | 
+Button | 'Data' | 
+Text | 'Data' | 
+Group | 'Search' | 
+Edit | 'Search' | 
+TreeItem | 'Measure Group Table Sales' | 
+Button | 'Sales' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Calculated Table Date' | 
+Button | 'Date' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table District' | 
+Button | 'District' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table Fiscal calendar' | 
+Button | 'Fiscal calendar' | 
+Button | 'This field or table is hidden in report view. Select to make it visible.' | 
+Button | 'More options' | 
+TreeItem | 'Table Item' | 
+Button | 'Item' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table Store' | 
+Button | 'Store' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Text | '6 results' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/modelView.html' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/modelView.html - Web content' | 
+ToolBar | 'Store_Sales' | 
+Button | 'Save' | save
+Button | 'Undo' | undo
+Button | 'Redo' | redo
+Button | 'Store_Sales Last saved: Today at 12:18 PM' | 
+Text | 'Store_Sales' | 
+Edit | 'Search' | TellMe-SearchBox
+Text | '0 Suggestions available,' | 
+Button | 'Settings' | titlebar-settings-button
+Button | 'Using light theme' | titlebar-theme-button
+Button | 'Sign in' | 
+Button | 'Minimize' | 
+Button | 'Maximize' | 
+Button | 'Close' | 
+TabItem | 'File' | Ribbon-file
+Group | 'Ribbon tabs' | tablist
+TabItem | 'Home' | home
+TabItem | 'Help' | help
+Button | 'Share' | odspShareFlyout
+Text | 'Share' | 
+Text | "Share this document, and see who it's shared with." | 
+Group | 'Clipboard' | clipboardGroupMlr-group
+Button | 'Paste' | paste
+Button | 'Cut' | cut
+Button | 'Copy' | copy
+Text | 'Clipboard' | 
+Group | 'Data' | dataGroup-group
+Button | 'Get data' | 
+Button | 'Get data' | 
+Button | 'Get data' | 
+Text | 'Get' | 
+Text | 'data' | 
+Button | 'Excel workbook' | getDataExcel
+Button | 'OneLake \u200b\u200bcatalog' | 
+Button | 'OneLake \u200b\u200bcatalog' | 
+Button | 'OneLake catalog' | 
+Text | 'OneLake' | 
+Text | 'catalog' | 
+Button | 'SQL Server' | getDataSQL
+Button | 'Enter data' | enterData
+Button | 'Dataverse' | getDataDataverse
+Button | 'Recent sources' | getDataRecent
+Text | 'Recent' | 
+Text | 'sources' | 
+Text | 'Manage and connect to recent sources.' | 
+Text | 'Data' | 
+Group | 'Queries' | queriesGroup-group
+Button | 'Transform data' | 
+Button | 'Transform data' | 
+Button | 'Transform data' | 
+Text | 'Transform' | 
+Text | 'data' | 
+Button | 'Refresh' | 
+Button | 'Refresh' | 
+Button | 'Refresh' | 
+Text | 'Refresh' | 
+Text | 'Queries' | 
+Group | 'Relationships' | relationshipsSection-group
+Button | 'Manage relationships' | manageRelationships
+Text | 'Relationships' | 
+Group | 'Calculations' | calculationsSubSection-group
+Button | 'New measure' | newMeasure
+Button | 'New column' | newCalcColumn
+Button | 'New table' | newCalcTable
+Button | 'Calculation group' | newCalculationGroup
+Text | 'Calculations' | 
+Group | 'Parameters' | parameterSection-group
+Button | 'New parameter' | parameters
+Text | 'New' | 
+Text | 'parameter' | 
+Text | 'Add parameters to visuals and DAX expressions to act as variables. Report readers can use slicers to adjust the inputs a' | 
+Text | 'Parameters' | 
+Group | 'Security' | securitySection-group
+Button | 'Manage roles' | manageRoles
+Button | 'View as' | viewAsRole
+Text | 'Security' | 
+Group | 'Q&A' | qnaGroup-group
+Button | 'Q&A setup' | qnaTooling
+Button | 'Language' | qnaLanguageFlyout
+Text | 'Language' | 
+Text | 'Change the language used to ask questions in Q&A.' | 
+Button | 'Linguistic schema' | qnaLinguisticSchemaFlyout
+Text | 'Linguistic' | 
+Text | 'schema' | 
+Text | "Import or export a file containing important information Q&A uses to understand your dataset and the custom terms you've" | 
+Text | 'Q&A' | 
+Group | 'Sensitivity' | informationProtectionGroup-group
+Button | 'Sensitivity' | classifyFlyout
+Text | 'Sensitivity' | 
+Text | 'Apply a label to classify the sensitivity of your report and protect its content.' | 
+Text | 'Sensitivity' | 
+Group | 'Share' | shareGroup-group
+Button | 'Publish' | publish
+Text | 'Share' | 
+Button | 'Switch ribbons' | RibbonModeToggle
+TabItem | 'Report view' | 
+TabItem | 'Table view' | 
+TabItem | 'Model view' | 
+TabItem | 'DAX query view' | 
+TabItem | 'TMDL View' | 
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Button | 'Sign in' | 
+Button | 'Expand' | 
+Image | 'Many to one relationship from Store to District' | 
+Image | 'Many to one relationship from Sales to Store' | 
+Image | 'Many to one relationship from Sales to Item' | 
+Image | 'Many to one relationship from Sales to Fiscal calendar' | 
+Image | 'Many to one relationship from Sales to Date' | 
+Group | ' Date table 1 of 6 Unselected 22 Columns ' | w_Date
+Text | 'Date' | 
+Button | 'More options' | 
+List | 'table content' | 
+Button | 'Collapse' | 
+Group | ' Store table 2 of 6 Unselected 25 Columns ' | w_Store
+Text | 'Store' | 
+Button | 'More options' | 
+List | 'table content' | 
+Button | 'Collapse' | 
+Group | ' Sales table 3 of 6 Unselected hidden 36 Columns ' | w_Sales
+Text | 'Sales' | 
+Button | 'This field or table is hidden in report view. Select to make it visible.' | 
+Button | 'More options' | 
+List | 'table content' | 
+Button | 'Collapse' | 
+Group | ' Item table 4 of 6 Unselected 6 Columns ' | w_Item
+Text | 'Item' | 
+Button | 'More options' | 
+List | 'table content' | 
+Button | 'Collapse' | 
+Group | ' District table 5 of 6 Unselected 7 Columns ' | w_District
+Text | 'District' | 
+Button | 'More options' | 
+List | 'table content' | 
+Button | 'Collapse' | 
+Group | ' Fiscal calendar table 6 of 6 Unselected hidden 5 Columns ' | w_Fiscal calendar
+Text | 'Fiscal calendar' | 
+Button | 'This field or table is hidden in report view. Select to make it visible.' | 
+Button | 'More options' | 
+List | 'table content' | 
+Button | 'Collapse' | 
+Button | 'Previous pages' | 
+Button | 'Next pages' | 
+TabItem | 'All tables' | 
+TabItem | 'All tables' | 
+Button | 'New Layout' | 
+Button | 'Properties' | 
+Text | 'Properties' | 
+Button | 'Cards' | 
+Group | 'Cards' | 
+Text | 'Show the database in the header when applicable' | 
+CheckBox | 'Show the database in the header when applicable' | tri-switch-1-input
+Text | 'Show related fields when card is collapsed' | 
+CheckBox | 'Show related fields when card is collapsed' | tri-switch-2-input
+Text | 'Pin related fields to top of card' | 
+CheckBox | 'Pin related fields to top of card' | tri-switch-3-input
+Button | 'Data' | 
+Text | 'Data' | 
+TabItem | 'Tables' | 
+TabItem | 'Model' | 
+Group | 'Search' | 
+Edit | 'Search' | 
+TreeItem | 'Measure Group Table Sales' | 
+Button | 'Sales' | 
+Button | 'This field or table is hidden in report view. Select to make it visible.' | 
+Button | 'More options' | 
+TreeItem | 'Calculated Table Date' | 
+Button | 'Date' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table District' | 
+Button | 'District' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table Fiscal calendar' | 
+Button | 'Fiscal calendar' | 
+Button | 'This field or table is hidden in report view. Select to make it visible.' | 
+Button | 'More options' | 
+TreeItem | 'Table Item' | 
+Button | 'Item' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table Store' | 
+Button | 'Store' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+Button | 'Zoom Out' | zoomOutButton
+Button | 'Zoom In' | zoomInButton
+Text | '100%' | 
+Button | 'Reset layout' | resetLayoutButton
+Button | 'Fit to page' | fitToPageButton
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Text | 'Report Zoomed To 100%. No results found' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/daxQueryView.html' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/daxQueryView.html - Web content' | 
+ToolBar | 'Store_Sales' | 
+Button | 'Save' | save
+Button | 'Undo' | undo
+Button | 'Redo' | redo
+Button | 'Store_Sales Last saved: Today at 12:18 PM' | 
+Text | 'Store_Sales' | 
+Edit | 'Search' | TellMe-SearchBox
+Text | '0 Suggestions available,' | 
+Button | 'Settings' | titlebar-settings-button
+Button | 'Using light theme' | titlebar-theme-button
+Button | 'Sign in' | 
+Button | 'Minimize' | 
+Button | 'Maximize' | 
+Button | 'Close' | 
+TabItem | 'File' | Ribbon-file
+Group | 'Ribbon tabs' | tablist
+TabItem | 'Home' | home
+TabItem | 'Help' | help
+Button | 'Share' | odspShareFlyout
+Text | 'Share' | 
+Text | "Share this document, and see who it's shared with." | 
+Group | 'Clipboard' | clipboardGroupMlr-group
+Button | 'Paste' | paste
+Button | 'Cut' | cut
+Button | 'Copy' | copy
+Text | 'Clipboard' | 
+Group | 'Editing' | editingSection-group
+Button | 'Format' | daxFormatQuery
+Button | 'Comment' | daxComment
+Button | 'Uncomment' | daxUncomment
+Button | 'Find' | daxFind
+Button | 'Replace' | daxReplace
+Button | 'Command palette' | daxCommandPalette
+Text | 'Editing' | 
+Group | 'Copilot' | copilotSection-group
+Button | 'Copilot' | daxCopilot
+Text | 'Copilot' | 
+Button | 'Switch ribbons' | RibbonModeToggle
+TabItem | 'Report view' | 
+TabItem | 'Table view' | 
+TabItem | 'Model view' | 
+TabItem | 'DAX query view' | 
+TabItem | 'TMDL View' | 
+Text | 'DAX queries will be saved to your model' | 
+Text | "\xa0\xa0They won't be visible when published in the Power BI service.\xa0" | 
+Group | 'https://go.microsoft.com/fwlink/?linkid=2247952' | 
+Hyperlink | 'Learn more Opens in new window' | 
+Button | 'Expand' | 
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Button | 'Sign in' | 
+Button | 'Expand' | 
+Button | 'Run the selected portion of the DAX query or the whole thing if nothing is selected (F5 or CTRL + SHIFT + E)' | 
+Button | 'Update model with changes (0)' | 
+Edit | 'Editor content;Press Alt+F1 for Accessibility Options.' | 
+Button | 'Toggle results container' | 
+Text | 'Results' | 
+Text | 'Your query results will show up here' | 
+Button | 'Previous pages' | 
+Button | 'Next pages' | 
+TabItem | 'Query 1' | 
+TabItem | 'Query 1' | 
+Button | 'New query' | 
+Button | 'Data' | 
+Text | 'Data' | 
+TabItem | 'Tables' | 
+TabItem | 'Model' | 
+Group | 'Search' | 
+Edit | 'Search' | 
+TreeItem | 'Measure Group Table Sales' | 
+Button | 'Sales' | 
+Button | 'This field or table is hidden in report view. Select to make it visible.' | 
+Button | 'More options' | 
+TreeItem | 'Calculated Table Date' | 
+Button | 'Date' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table District' | 
+Button | 'District' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table Fiscal calendar' | 
+Button | 'Fiscal calendar' | 
+Button | 'This field or table is hidden in report view. Select to make it visible.' | 
+Button | 'More options' | 
+TreeItem | 'Table Item' | 
+Button | 'Item' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+TreeItem | 'Table Store' | 
+Button | 'Store' | 
+Button | 'This field or table is visible in report view. Select to hide it.' | 
+Button | 'More options' | 
+Text | 'Query 1 of 1' | 
+Button | 'Zoom Out' | zoomOutButton
+Button | 'Zoom In' | zoomInButton
+Button | 'Zoom level. Click to open the Zoom dialog box' | zoomValueButton
+Text | "Copilot isn't available because you're not signed in." | 
+Window | 'Run DAX queries on your model' | mat-mdc-dialog-0
+Text | 'Run DAX queries on your model' | mat-mdc-dialog-title-0
+Button | 'Close Dialog' | closeButton
+Text | "DAX queries are here to help you quickly explore and gain insights from your semantic data model. Let's get started by r" | 
+Text | 'Once you get going, turn on Copilot with CTRL-I to also help you write the DAX query you need!' | 
+Button | 'Take a tour' | okButton
+Text | '6 results' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/tmdlView.html' | 
+Pane | 'ms-pbi.pbi.microsoft.com/minerva/tmdlView.html - Web content' | 
+ToolBar | 'Store_Sales' | 
+Button | 'Save' | save
+Button | 'Undo' | undo
+Button | 'Redo' | redo
+Button | 'Store_Sales Last saved: Today at 12:18 PM' | 
+Text | 'Store_Sales' | 
+Edit | 'Search' | TellMe-SearchBox
+Text | '0 Suggestions available,' | 
+Button | 'Settings' | titlebar-settings-button
+Button | 'Using light theme' | titlebar-theme-button
+Button | 'Sign in' | 
+Button | 'Minimize' | 
+Button | 'Maximize' | 
+Button | 'Close' | 
+TabItem | 'File' | Ribbon-file
+Group | 'Ribbon tabs' | tablist
+TabItem | 'Home' | home
+TabItem | 'Help' | help
+Button | 'Share' | odspShareFlyout
+Text | 'Share' | 
+Text | "Share this document, and see who it's shared with." | 
+Group | 'Clipboard' | clipboardGroupMlr-group
+Button | 'Paste' | paste
+Button | 'Cut' | cut
+Button | 'Copy' | copy
+Text | 'Clipboard' | 
+Group | 'Editing' | editingSection-group
+Button | 'Format' | tmdlFormat
+Button | 'Find' | tmdlFind
+Button | 'Replace' | tmdlReplace
+Button | 'Command palette' | tmdlCommandPalette
+Text | 'Editing' | 
+Button | 'Switch ribbons' | RibbonModeToggle
+TabItem | 'Report view' | 
+TabItem | 'Table view' | 
+TabItem | 'Model view' | 
+TabItem | 'DAX query view' | 
+TabItem | 'TMDL View' | 
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Button | 'Sign in' | 
+Button | 'Expand' | 
+Button | 'Switch to editing mode to apply your changes.' | tmdl-apply-button
+Button | 'Preview how the script would change the semantic model.' | tmdl-preview-button
+Edit | 'Editor content;Press Alt+F1 for Accessibility Options.' | 
+TabItem | 'Problems 0' | 
+TabItem | 'Output 0' | 
+Button | 'Expand/Collapse toggle bottom' | 
+Button | 'Previous pages' | 
+Button | 'Next pages' | 
+TabItem | 'Script 1' | 
+TabItem | 'Script 1' | 
+Button | 'New script' | 
+Button | 'Data' | 
+Text | 'Data' | 
+TabItem | 'Tables' | 
+TabItem | 'Model' | 
+Text | 'View and organize all of the items in your semantic model. ' | 
+Hyperlink | 'Learn how ' | 
+Button | 'Close' | 
+Group | 'Search' | 
+Edit | 'Search' | 
+TreeItem | ' Semantic model' | 
+Button | 'Semantic model' | 
+Button | 'More options' | 
+TreeItem | ' Calculation groups (0)' | 
+Button | 'More options' | 
+TreeItem | ' Cultures (1)' | 
+Button | 'Cultures (1)' | 
+Button | 'More options' | 
+TreeItem | ' Expressions (0)' | 
+Button | 'More options' | 
+TreeItem | ' Functions (0)' | 
+Button | 'More options' | 
+TreeItem | ' Measures (0)' | 
+Button | 'Measures (32)' | 
+Button | 'More options' | 
+TreeItem | ' Perspectives (0)' | 
+Button | 'More options' | 
+TreeItem | ' Relationships (5)' | 
+Button | 'Relationships (5)' | 
+Button | 'More options' | 
+TreeItem | ' Roles (0)' | 
+Button | 'More options' | 
+TreeItem | ' Tables (6)' | 
+Button | 'Tables (6)' | 
+Button | 'More options' | 
+Button | 'Zoom Out' | zoomOutButton
+Button | 'Zoom In' | zoomInButton
+Button | 'Zoom level. Click to open the Zoom dialog box' | zoomValueButton
+Text | 'This file has a sensitivity label applied to it. For full functionality when editing the file, we recommend signing in t' | 
+Window | 'Edit your model with TMDL' | mat-mdc-dialog-0
+Text | 'Edit your model with TMDL' | mat-mdc-dialog-title-0
+Button | 'Close Dialog' | closeButton
+Text | 'TMDL view is a feature-rich code editor that allows you to edit models quickly.' | 
+Text | 'Get started by dragging and dropping objects from the Data pane.' | 
+Hyperlink | 'Learn more about TMDL view' | 
+Button | 'Try it now' | okButton
+Text | 'Report Zoomed To 100%. 10 results' | 
+MenuBar | 'System' | MenuBar
+## 'C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent' [CASCADIA_HOSTING_WINDOW_CLASS]
+TabItem | 'C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent' | 
+Text | 'C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent' | HeaderTextBlock
+Button | 'Close Tab' | CloseButton
+SplitButton | 'New Tab' | NewTabButton
+Text | 'Default' | 
+ScrollBar | 'Vertical' | ScrollBar
+Button | 'Vertical Small Decrease' | VerticalSmallDecrease
+Button | 'Vertical Large Decrease' | VerticalLargeDecrease
+Button | 'Vertical Large Increase' | VerticalLargeIncrease
+Button | 'Vertical Small Increase' | VerticalSmallIncrease
+MenuBar | 'System' | MenuBar
+MenuItem | 'System' | 
+Button | 'Minimize' | 
+Button | 'Maximize' | 
+Button | 'Close' | 
+## 'System Properties' [#32770]
+Button | 'OK' | 2
+Text | 'Windows created a temporary paging file on your computer because of a problem that occurred with your paging file config' | 65535
+Button | 'Close' | 
+## 'Program Manager' [Progman]
+List | 'Desktop' | 1
+ListItem | 'Recycle Bin' | 
+ListItem | 'Firefox' | 
+ListItem | 'Google Chrome' | 
+ListItem | 'Microsoft Edge' | 
+ListItem | 'Power BI Desktop' | 
+ListItem | 'R 4.6.2' | 

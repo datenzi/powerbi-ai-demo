@@ -1,0 +1,59 @@
+## 'Taskbar' [Shell_TrayWnd]
+Button | 'Start' | StartButton
+Button | 'Search' | SearchButton
+Text | 'Search' | SearchBoxTextBlock
+Button | 'Task View' | TaskViewButton
+Button | 'File Explorer pinned' | Appid: Microsoft.Windows.Explorer
+Button | 'Microsoft Edge pinned' | Appid: MSEdge
+Button | 'Terminal - 2 running windows' | Appid: Microsoft.WindowsTerminal_8wekyb3d8bbwe!App
+Button | 'Show Hidden Icons' | SystemTrayIcon
+Button | 'Azure Arc' | NotifyItemIcon
+Button | 'Network Network\nInternet access\n\nEthernet 4\nNo internet access' | SystemTrayIcon
+Button | 'Volume No audio device is installed' | SystemTrayIcon
+Button | 'Clock 12:21 PM\n\u200e12/\u200e24/\u200e2026' | SystemTrayIcon
+Button | 'Notifications No new notifications (Do not disturb on)' | SystemTrayIcon
+Button | 'Show Desktop' | SystemTrayIcon
+## 'Administrator:  Editing the report as code' [CASCADIA_HOSTING_WINDOW_CLASS]
+TabItem | 'Administrator:  Editing the report as code' | 
+Text | 'Administrator:  Editing the report as code' | HeaderTextBlock
+Button | 'Close Tab' | CloseButton
+SplitButton | 'New Tab' | NewTabButton
+Text | 'Command Prompt' | 
+ScrollBar | 'Vertical' | ScrollBar
+Button | 'Vertical Small Decrease' | VerticalSmallDecrease
+Button | 'Vertical Large Decrease' | VerticalLargeDecrease
+Button | 'Vertical Large Increase' | VerticalLargeIncrease
+Button | 'Vertical Small Increase' | VerticalSmallIncrease
+MenuBar | 'System' | MenuBar
+MenuItem | 'System' | 
+Button | 'Minimize' | 
+Button | 'Restore' | 
+Button | 'Close' | 
+## 'C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent' [CASCADIA_HOSTING_WINDOW_CLASS]
+TabItem | 'C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent' | 
+Text | 'C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent' | HeaderTextBlock
+Button | 'Close Tab' | CloseButton
+SplitButton | 'New Tab' | NewTabButton
+Text | 'Default' | 
+ScrollBar | 'Vertical' | ScrollBar
+Button | 'Vertical Small Decrease' | VerticalSmallDecrease
+Button | 'Vertical Large Decrease' | VerticalLargeDecrease
+Button | 'Vertical Large Increase' | VerticalLargeIncrease
+Button | 'Vertical Small Increase' | VerticalSmallIncrease
+MenuBar | 'System' | MenuBar
+MenuItem | 'System' | 
+Button | 'Minimize' | 
+Button | 'Maximize' | 
+Button | 'Close' | 
+## 'System Properties' [#32770]
+Button | 'OK' | 2
+Text | 'Windows created a temporary paging file on your computer because of a problem that occurred with your paging file config' | 65535
+Button | 'Close' | 
+## 'Program Manager' [Progman]
+List | 'Desktop' | 1
+ListItem | 'Recycle Bin' | 
+ListItem | 'Firefox' | 
+ListItem | 'Google Chrome' | 
+ListItem | 'Microsoft Edge' | 
+ListItem | 'Power BI Desktop' | 
+ListItem | 'R 4.6.2' | 

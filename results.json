@@ -1,0 +1,83 @@
+{
+  "steps": [
+    {
+      "step": "open original",
+      "ok": true
+    },
+    {
+      "step": "show original page",
+      "ok": true
+    },
+    {
+      "step": "save as project",
+      "ok": true
+    },
+    {
+      "step": "original page",
+      "ok": true
+    },
+    {
+      "step": "edit as code",
+      "ok": true
+    },
+    {
+      "step": "reopen project",
+      "ok": true
+    },
+    {
+      "step": "redesigned page",
+      "ok": true
+    },
+    {
+      "step": "show redesigned page",
+      "ok": true
+    },
+    {
+      "step": "query new measure",
+      "ok": true
+    }
+  ],
+  "marks": [
+    {
+      "step": "open original",
+      "at": 0.0
+    },
+    {
+      "step": "show original page",
+      "at": 42.67
+    },
+    {
+      "step": "save as project",
+      "at": 82.5
+    },
+    {
+      "step": "original page",
+      "at": 126.08
+    },
+    {
+      "step": "edit as code",
+      "at": 129.86
+    },
+    {
+      "step": "reopen project",
+      "at": 158.84
+    },
+    {
+      "step": "redesigned page",
+      "at": 195.37
+    },
+    {
+      "step": "show redesigned page",
+      "at": 205.66
+    },
+    {
+      "step": "query new measure",
+      "at": 241.57
+    },
+    {
+      "step": "end",
+      "at": 245.33
+    }
+  ],
+  "measure_value": "Down 4.7% on last year"
+}
