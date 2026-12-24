@@ -1,0 +1,41 @@
+name: Publish run output
+
+# Copies one run's recording and screenshots to the run-output branch of this repository.
+# Starts only by hand. Approved by the repository owner on 24 December 2026.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Number of the recording run to publish
+        required: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: recording
+          path: out
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Push to the run-output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          find out -size +95M -print -delete
+          cd out
+          echo "$RUN_ID" > run-id.txt
+          git init -q -b run-output
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "Output of run $RUN_ID"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" run-output
