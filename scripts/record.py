@@ -1,0 +1,288 @@
+"""Open a report in the real Power BI Desktop, redesign it, check it, and record the screen.
+
+Each step writes a screenshot, a list of on-screen controls and a timestamp to the output folder.
+Any failed step ends the run with a non-zero exit code. Nothing is simulated.
+"""
+import ctypes
+import json
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+from ctypes import wintypes
+from pathlib import Path
+
+from PIL import ImageGrab
+from pywinauto import Desktop
+from pywinauto.keyboard import send_keys
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "out"
+PROJECT = Path(r"C:\demo\Store_Sales")
+PBIX = Path(r"C:\demo\Store_Sales.pbix")
+EXE = Path(r"C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe")
+BRIDGE = ["cmd", "/c", "npx", "--no-install", "powerbi-desktop"]
+QUERY = "EVALUATE ROW(\"v\", [Sales growth])"
+NUISANCES = ("No thanks", "Not now", "Skip", "Maybe later", "Got it", "Close", "Cancel")
+started = time.time()
+results = {"steps": [], "marks": []}
+
+
+def log(text):
+    print(f"[{time.time() - started:6.1f}s] {text}", flush=True)
+
+
+def set_resolution(width, height):
+    class DevMode(ctypes.Structure):
+        _fields_ = [("dmDeviceName", wintypes.WCHAR * 32), ("dmSpecVersion", wintypes.WORD),
+                    ("dmDriverVersion", wintypes.WORD), ("dmSize", wintypes.WORD),
+                    ("dmDriverExtra", wintypes.WORD), ("dmFields", wintypes.DWORD),
+                    ("dmPositionX", wintypes.LONG), ("dmPositionY", wintypes.LONG),
+                    ("dmDisplayOrientation", wintypes.DWORD), ("dmDisplayFixedOutput", wintypes.DWORD),
+                    ("dmColor", wintypes.SHORT), ("dmDuplex", wintypes.SHORT),
+                    ("dmYResolution", wintypes.SHORT), ("dmTTOption", wintypes.SHORT),
+                    ("dmCollate", wintypes.SHORT), ("dmFormName", wintypes.WCHAR * 32),
+                    ("dmLogPixels", wintypes.WORD), ("dmBitsPerPel", wintypes.DWORD),
+                    ("dmPelsWidth", wintypes.DWORD), ("dmPelsHeight", wintypes.DWORD),
+                    ("dmDisplayFlags", wintypes.DWORD), ("dmDisplayFrequency", wintypes.DWORD),
+                    ("dmICMMethod", wintypes.DWORD), ("dmICMIntent", wintypes.DWORD),
+                    ("dmMediaType", wintypes.DWORD), ("dmDitherType", wintypes.DWORD),
+                    ("dmReserved1", wintypes.DWORD), ("dmReserved2", wintypes.DWORD),
+                    ("dmPanningWidth", wintypes.DWORD), ("dmPanningHeight", wintypes.DWORD)]
+    mode = DevMode()
+    mode.dmSize = ctypes.sizeof(DevMode)
+    user32 = ctypes.windll.user32
+    user32.EnumDisplaySettingsW(None, -1, ctypes.byref(mode))
+    mode.dmPelsWidth, mode.dmPelsHeight, mode.dmFields = width, height, 0x80000 | 0x100000
+    code = user32.ChangeDisplaySettingsW(ctypes.byref(mode), 0)
+    size = (user32.GetSystemMetrics(0), user32.GetSystemMetrics(1))
+    if size != (width, height):
+        raise RuntimeError(f"Screen is {size}, wanted {(width, height)} (code {code})")
+
+
+def snapshot(name):
+    """Save what is on screen, as a picture and as a list of controls."""
+    n = len(list(OUT.glob("*.png"))) + 1
+    ImageGrab.grab().save(OUT / f"{n:02d}-{name}.png")
+    lines = []
+    for window in Desktop(backend="uia").windows():
+        try:
+            lines.append(f"## {window.window_text()!r} [{window.element_info.class_name}]")
+            for item in window.descendants()[:1500]:
+                info = item.element_info
+                if info.name:
+                    lines.append(f"{info.control_type} | {info.name[:120]!r} | {info.automation_id}")
+        except Exception as error:
+            lines.append(f"(unreadable: {error})")
+    (OUT / f"{n:02d}-{name}.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
+def bridge(*args, timeout=180):
+    run = subprocess.run([*BRIDGE, *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    log(f"bridge {args[0]}: exit {run.returncode} {(run.stdout + run.stderr).strip()[:1500]}")
+    return run
+
+
+def main_window():
+    for window in Desktop(backend="uia").windows():
+        if "Power BI Desktop" in window.window_text() or "Store_Sales" in window.window_text():
+            if window.element_info.class_name != "CabinetWClass":
+                return window
+    return None
+
+
+def find(names, types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink", "Text"), timeout=25):
+    """Return the first visible control with one of these exact names."""
+    wanted = [n.lower() for n in names]
+    end = time.time() + timeout
+    while time.time() < end:
+        for window in Desktop(backend="uia").windows():
+            try:
+                items = window.descendants()
+            except Exception:
+                continue
+            for item in items:
+                try:
+                    info = item.element_info
+                    if info.control_type in types and (info.name or "").strip().lower() in wanted and item.is_visible():
+                        return item
+                except Exception:
+                    continue
+        time.sleep(1)
+    raise RuntimeError(f"Could not find any of {names} on screen")
+
+
+def open_report(path, settle=25):
+    subprocess.Popen([str(EXE), str(path)])
+    end = time.time() + 300
+    while time.time() < end:
+        window = main_window()
+        if window and path.stem in window.window_text():
+            break
+        time.sleep(3)
+    else:
+        raise RuntimeError(f"Power BI Desktop did not show {path.name} within 5 minutes")
+    time.sleep(settle)
+    dismiss_popups()
+    window = main_window()
+    window.set_focus()
+    window.maximize()
+    time.sleep(3)
+
+
+def dismiss_popups():
+    """Close sign-in and welcome windows. The report itself is never touched."""
+    for _ in range(4):
+        snapshot("popup-check")
+        try:
+            button = find(NUISANCES, types=("Button",), timeout=3)
+        except RuntimeError:
+            return
+        window = main_window()
+        if button.element_info.name in ("Close", "Cancel") and window and \
+                button.top_level_parent().handle == window.handle:
+            return  # never press the main window's own close button
+        log(f"closing pop-up with {button.element_info.name!r}")
+        button.click_input()
+        time.sleep(3)
+
+
+def close_desktop():
+    subprocess.run(["taskkill", "/IM", "PBIDesktop.exe", "/T"], capture_output=True)
+    time.sleep(8)
+    subprocess.run(["taskkill", "/IM", "PBIDesktop.exe", "/T", "/F"], capture_output=True)
+    time.sleep(4)
+
+
+def step_open():
+    open_report(PBIX)
+
+
+def step_save_project():
+    PROJECT.mkdir(parents=True, exist_ok=True)
+    find(["File"]).click_input()
+    time.sleep(3)
+    snapshot("file-menu")
+    find(["Save as"]).click_input()
+    time.sleep(4)
+    snapshot("save-as")
+    dialogs = Desktop(backend="win32").windows(class_name="#32770")
+    if not dialogs:
+        find(["Browse this device", "Browse", "This device"]).click_input()
+        time.sleep(4)
+        snapshot("save-as-browse")
+        dialogs = Desktop(backend="win32").windows(class_name="#32770")
+    if not dialogs:
+        raise RuntimeError("The Windows save dialog did not appear")
+    dialog = Desktop(backend="win32").window(handle=dialogs[0].handle)
+    for box in dialog.children(class_name="ComboBox") + dialog.descendants(class_name="ComboBox"):
+        options = box.item_texts()
+        match = [i for i, text in enumerate(options) if ".pbip" in text.lower()]
+        if match:
+            box.select(match[0])
+            break
+    else:
+        raise RuntimeError("The save dialog offers no PBIP option")
+    time.sleep(1)
+    dialog.descendants(class_name="Edit")[0].set_edit_text(str(PROJECT / "Store_Sales.pbip"))
+    time.sleep(1)
+    snapshot("save-dialog")
+    dialog.set_focus()
+    send_keys("{ENTER}")
+    end = time.time() + 120
+    while time.time() < end and not list(PROJECT.glob("*.SemanticModel/definition/tables/Sales.tmdl")):
+        time.sleep(2)
+    if not list(PROJECT.glob("*.Report/definition/pages/*/page.json")):
+        raise RuntimeError("Power BI Desktop did not save a PBIP project with a PBIR report")
+    time.sleep(5)
+
+
+def step_before_pages():
+    if bridge("screenshot-all", "--output-dir", str(OUT / "before"), "--settle", "4000").returncode:
+        raise RuntimeError("Could not capture the original pages")
+
+
+def step_edit():
+    close_desktop()
+    edit = ROOT / "scripts" / "edit_report.py"
+    subprocess.Popen(["cmd", "/c", "start", "Editing the report as code", "/max", "cmd", "/k",
+                      f'python "{edit}" "{PROJECT}"'])
+    time.sleep(8)
+    snapshot("edit")
+    subprocess.run(["taskkill", "/FI", "WINDOWTITLE eq Editing the report as code*", "/T", "/F"], capture_output=True)
+    if "Sales growth" not in next(PROJECT.glob("*.SemanticModel/definition/tables/Sales.tmdl")).read_text(encoding="utf-8-sig"):
+        raise RuntimeError("The new measure was not written")
+
+
+def step_reopen():
+    open_report(PROJECT / "Store_Sales.pbip")
+
+
+def step_after_pages():
+    if bridge("screenshot-all", "--output-dir", str(OUT / "after"), "--settle", "4000").returncode:
+        raise RuntimeError("Could not capture the redesigned pages")
+
+
+def step_show_page():
+    find(["District Monthly Sales"], types=("TabItem", "Button", "ListItem", "Text")).click_input()
+    time.sleep(12)
+
+
+def step_query():
+    script = ROOT / "scripts" / "query.ps1"
+    run = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script),
+                          "-Query", QUERY], capture_output=True, text=True, timeout=120)
+    results["measure_value"] = run.stdout.strip()
+    log(f"measure returned {run.stdout.strip()!r} {run.stderr.strip()[:500]}")
+    if run.returncode or "on last year" not in run.stdout:
+        raise RuntimeError("The new measure did not return a value")
+
+
+STEPS = [("open original", step_open), ("original pages", step_before_pages), ("save as project", step_save_project),
+         ("edit as code", step_edit), ("reopen project", step_reopen), ("redesigned pages", step_after_pages),
+         ("show redesigned page", step_show_page), ("query new measure", step_query)]
+NEEDS_PROJECT = {"edit as code", "reopen project", "redesigned pages", "show redesigned page", "query new measure"}
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    PBIX.parent.mkdir(exist_ok=True)
+    shutil.copy(ROOT / "sample" / "Store_Sales.pbix", PBIX)
+    set_resolution(1920, 1080)
+    recorder = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "warning", "-f", "gdigrab", "-framerate", "20", "-i", "desktop",
+         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-pix_fmt", "yuv420p", str(OUT / "raw.mkv")],
+        stdin=subprocess.PIPE)
+    film_start = time.time()
+    failed = set()
+    try:
+        for name, action in STEPS:
+            if name in NEEDS_PROJECT and "save as project" in failed:
+                results["steps"].append({"step": name, "ok": False, "error": "skipped: no saved project"})
+                failed.add(name)
+                continue
+            log(f"== {name}")
+            results["marks"].append({"step": name, "at": round(time.time() - film_start, 2)})
+            try:
+                action()
+                results["steps"].append({"step": name, "ok": True})
+            except Exception as error:
+                traceback.print_exc()
+                failed.add(name)
+                results["steps"].append({"step": name, "ok": False, "error": str(error)})
+            snapshot(name.replace(" ", "-") + ("-FAILED" if name in failed else ""))
+    finally:
+        results["marks"].append({"step": "end", "at": round(time.time() - film_start, 2)})
+        try:
+            recorder.communicate(b"q", timeout=60)
+        except subprocess.TimeoutExpired:
+            recorder.kill()
+        (OUT / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    for step in results["steps"]:
+        log(("PASS " if step["ok"] else "FAIL ") + step["step"] + ("" if step["ok"] else f": {step['error']}"))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

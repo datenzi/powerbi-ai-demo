@@ -1,0 +1,62 @@
+name: Record Power BI demo
+
+# Starts only by hand. Runs free of charge while this repository is public.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo
+  cancel-in-progress: true
+
+jobs:
+  record:
+    # Refuses to run on a private repository, where it would use paid minutes.
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install recording and automation tools
+        shell: pwsh
+        run: |
+          pip install pywinauto==0.6.9 pillow
+          npm install --no-save @microsoft/powerbi-desktop-bridge-cli@1.1.0
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y --no-progress }
+          ffmpeg -version | Select-Object -First 1
+
+      - name: Install Power BI Desktop from Microsoft
+        shell: pwsh
+        env:
+          INSTALLER: https://download.microsoft.com/download/8/8/0/880BCA75-79DD-466A-927D-1ABF1F5454B0/PBIDesktopSetup-2026-11_x64.exe
+        run: |
+          $file = "$env:RUNNER_TEMP\PBIDesktopSetup_x64.exe"
+          curl.exe --fail --location --retry 3 --silent --show-error --output $file $env:INSTALLER
+          $signature = Get-AuthenticodeSignature $file
+          "Signature: $($signature.Status) / $($signature.SignerCertificate.Subject)"
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+            throw 'The installer is not validly signed by Microsoft, so it was not run.'
+          }
+          $install = Start-Process $file -Wait -PassThru -ArgumentList '-quiet','-norestart','ACCEPT_EULA=1','DISABLE_UPDATE_NOTIFICATION=1','ENABLECXP=0'
+          if ($install.ExitCode -notin 0, 3010) { throw "Installer exit code $($install.ExitCode)" }
+          (Get-Item "$env:ProgramFiles\Microsoft Power BI Desktop\bin\PBIDesktop.exe").VersionInfo.ProductVersion
+
+      - name: Open, redesign, check and record
+        shell: pwsh
+        run: python scripts/record.py
+
+      - name: Keep the recording and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recording
+          path: out/
+          retention-days: 14
+          if-no-files-found: warn
