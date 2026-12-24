@@ -27,7 +27,7 @@ jobs:
       - name: Install recording and automation tools
         shell: pwsh
         run: |
-          pip install pywinauto==0.6.9 pillow
+          pip install pywinauto==0.6.9 pillow psutil
           npm install --no-save @microsoft/powerbi-desktop-bridge-cli@1.1.0
           if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y --no-progress }
           ffmpeg -version | Select-Object -First 1

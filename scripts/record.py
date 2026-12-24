@@ -13,6 +13,7 @@ import traceback
 from ctypes import wintypes
 from pathlib import Path
 
+import psutil
 from PIL import ImageGrab
 from pywinauto import Desktop
 from pywinauto.keyboard import send_keys
@@ -84,12 +85,22 @@ def bridge(*args, timeout=180):
     return run
 
 
+def desktop_windows():
+    """Only windows owned by Power BI Desktop or a program it started. Nothing else is ever touched."""
+    owned = set()
+    for process in psutil.process_iter(["name"]):
+        if (process.info["name"] or "").lower() == "pbidesktop.exe":
+            try:
+                owned |= {process.pid, *(child.pid for child in process.children(recursive=True))}
+            except psutil.Error:
+                continue
+    return [w for w in Desktop(backend="uia").windows() if w.element_info.process_id in owned]
+
+
 def main_window():
-    for window in Desktop(backend="uia").windows():
-        if "Power BI Desktop" in window.window_text() or "Store_Sales" in window.window_text():
-            if window.element_info.class_name != "CabinetWClass":
-                return window
-    return None
+    """The largest Power BI Desktop window."""
+    windows = desktop_windows()
+    return max(windows, key=lambda w: w.rectangle().width() * w.rectangle().height(), default=None)
 
 
 def find(names, types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink", "Text"), timeout=25):
@@ -97,7 +108,7 @@ def find(names, types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink",
     wanted = [n.lower() for n in names]
     end = time.time() + timeout
     while time.time() < end:
-        for window in Desktop(backend="uia").windows():
+        for window in desktop_windows():
             try:
                 items = window.descendants()
             except Exception:
@@ -115,11 +126,9 @@ def find(names, types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink",
 
 def describe_screen(limit=60):
     """Print the windows and named controls on screen, so a failure can be understood from the log."""
-    for window in Desktop(backend="uia").windows():
+    for window in desktop_windows():
         try:
             log(f"  window {window.window_text()!r} [{window.element_info.class_name}] {window.rectangle()}")
-            if window.element_info.class_name in ("Shell_TrayWnd", "Progman"):
-                continue
             shown = 0
             for item in window.descendants():
                 info = item.element_info
