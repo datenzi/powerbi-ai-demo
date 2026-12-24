@@ -124,7 +124,7 @@ def find(names, types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink",
     raise RuntimeError(f"Could not find any of {names} on screen")
 
 
-def describe_screen(limit=140):
+def describe_screen(limit=45):
     """Print the windows and named controls on screen, so a failure can be understood from the log."""
     for window in desktop_windows():
         try:
@@ -218,25 +218,60 @@ def save_dialogs():
     return [d for d in Desktop(backend="win32").windows(class_name="#32770") if d.process_id() in owned]
 
 
-def step_save_project():
-    PROJECT.mkdir(parents=True, exist_ok=True)
-    find(["File"]).click_input()
-    time.sleep(3)
+def control_names():
+    names = set()
+    for window in desktop_windows():
+        for item in window.descendants():
+            info = item.element_info
+            if info.name:
+                names.add((info.control_type, info.name[:90], info.automation_id))
+    return names
+
+
+def log_new(before, what):
+    for control in sorted(control_names() - before)[:70]:
+        log(f"  after {what}: {control}")
+
+
+def open_save_as():
+    """File > Save as, then the Windows save dialog. Falls back to the F12 shortcut."""
+    before = control_names()
+    file_tab = next(i for i in main_window().descendants(control_type="TabItem")
+                    if i.element_info.automation_id == "Ribbon-file")
+    file_tab.click_input()
+    time.sleep(5)
+    log_new(before, "File")
     snapshot("file-menu")
-    find(["Save as"]).click_input()
-    time.sleep(4)
+    try:
+        find(["Save as", "Save As"], types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink", "Text",
+                                          "Custom", "Group", "TreeItem", "DataItem"), timeout=6).click_input()
+    except RuntimeError:
+        log("no 'Save as' item found; trying F12")
+        send_keys("{ESC}")
+        time.sleep(2)
+        main_window().set_focus()
+        send_keys("{F12}")
+    time.sleep(6)
+    log_new(before, "Save as")
     snapshot("save-as")
+    if not save_dialogs():
+        find(["Browse this device", "Browse", "This device", "Browse for a location"], timeout=8).click_input()
+        time.sleep(5)
+        log_new(before, "Browse")
+        snapshot("save-as-browse")
     dialogs = save_dialogs()
     if not dialogs:
-        find(["Browse this device", "Browse", "This device"]).click_input()
-        time.sleep(4)
-        snapshot("save-as-browse")
-        dialogs = save_dialogs()
-    if not dialogs:
         raise RuntimeError("The Windows save dialog did not appear")
+    return dialogs
+
+
+def step_save_project():
+    PROJECT.mkdir(parents=True, exist_ok=True)
+    dialogs = open_save_as()
     dialog = Desktop(backend="win32").window(handle=dialogs[0].handle)
-    for box in dialog.children(class_name="ComboBox") + dialog.descendants(class_name="ComboBox"):
+    for box in dialog.descendants(class_name="ComboBox"):
         options = box.item_texts()
+        log(f"  save dialog options: {options}")
         match = [i for i, text in enumerate(options) if ".pbip" in text.lower()]
         if match:
             box.select(match[0])
@@ -298,10 +333,10 @@ def step_query():
         raise RuntimeError("The new measure did not return a value")
 
 
-STEPS = [("open original", step_open), ("original pages", step_before_pages), ("save as project", step_save_project),
+STEPS = [("open original", step_open), ("save as project", step_save_project), ("original pages", step_before_pages),
          ("edit as code", step_edit), ("reopen project", step_reopen), ("redesigned pages", step_after_pages),
          ("show redesigned page", step_show_page), ("query new measure", step_query)]
-NEEDS_PROJECT = {"edit as code", "reopen project", "redesigned pages", "show redesigned page", "query new measure"}
+NEEDS_PROJECT = {"original pages", "edit as code", "reopen project", "redesigned pages", "show redesigned page", "query new measure"}
 
 
 def main():
