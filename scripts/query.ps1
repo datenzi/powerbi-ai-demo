@@ -7,7 +7,7 @@ if (-not $portFile) { throw 'No running Power BI model was found.' }
 $port = ([IO.File]::ReadAllText($portFile.FullName, [Text.Encoding]::Unicode)).Trim()
 $dll = Get-ChildItem $DesktopBin -Filter '*AdomdClient.dll' | Select-Object -First 1
 if (-not $dll) { throw "No ADOMD client library in $DesktopBin." }
-Add-Type -Path $dll.FullName
+[void][Reflection.Assembly]::LoadFrom($dll.FullName)
 $connection = New-Object Microsoft.AnalysisServices.AdomdClient.AdomdConnection "Data Source=localhost:$port"
 $connection.Open()
 try {

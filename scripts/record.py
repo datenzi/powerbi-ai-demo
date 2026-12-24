@@ -124,7 +124,7 @@ def find(names, types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink",
     raise RuntimeError(f"Could not find any of {names} on screen")
 
 
-def describe_screen(limit=45):
+def describe_screen(limit=25):
     """Print the windows and named controls on screen, so a failure can be understood from the log."""
     for window in desktop_windows():
         try:
@@ -276,7 +276,7 @@ def open_save_as():
         time.sleep(6)
         log_new(before, "Find more locations")
         snapshot("save-as-page")
-    for way in ("click", "invoke", "keyboard"):
+    for way in ("invoke", "click", "keyboard"):
         if wait_for_dialog(2):
             break
         button = find(["Browse this device"], types=("Button",), timeout=10)
@@ -328,19 +328,39 @@ def step_save_project():
     time.sleep(5)
 
 
+def capture_pages(folder):
+    """Ask Power BI Desktop for a picture of every page, declining the sign-in box if it returns."""
+    for attempt in range(5):
+        dismiss_popups()
+        if bridge("screenshot-all", "--output-dir", str(OUT / folder), "--settle", "4000",
+                  "--wait-seconds", "20").returncode == 0:
+            return
+        time.sleep(3)
+    raise RuntimeError(f"Could not capture every page ({folder})")
+
+
 def step_before_pages():
-    if bridge("screenshot-all", "--output-dir", str(OUT / "before"), "--settle", "4000").returncode:
-        raise RuntimeError("Could not capture the original pages")
+    capture_pages("before")
 
 
 def step_edit():
     close_desktop()
     edit = ROOT / "scripts" / "edit_report.py"
-    subprocess.Popen(["cmd", "/c", "start", "Editing the report as code", "/max", "cmd", "/k",
-                      f'python "{edit}" "{PROJECT}"'])
-    time.sleep(8)
+    commands = [
+        "@echo off", "title Editing the report as code", f'cd /d "{PROJECT}"',
+        "git init -q . 2>nul", "git config user.name demo", "git config user.email demo@example.com",
+        "git config core.safecrlf false", "git add -A 2>nul", "git commit -qm original", "cls",
+        "echo Redesigning the report by editing its files...", "echo.",
+        f'"{sys.executable}" "{edit}" "{PROJECT}"', "echo.", "echo What changed in the model:", "echo.",
+        'git --no-pager diff --color -U0 -- "*.tmdl"', "timeout /t 40 /nobreak >nul"]
+    script = PROJECT.parent / "edit.cmd"
+    script.write_text("\r\n".join(commands), encoding="ascii", newline="")
+    startup = subprocess.STARTUPINFO(dwFlags=subprocess.STARTF_USESHOWWINDOW, wShowWindow=3)
+    window = subprocess.Popen(["cmd", "/c", str(script)], creationflags=subprocess.CREATE_NEW_CONSOLE,
+                              startupinfo=startup)
+    time.sleep(16)
     snapshot("edit")
-    subprocess.run(["taskkill", "/FI", "WINDOWTITLE eq Editing the report as code*", "/T", "/F"], capture_output=True)
+    subprocess.run(["taskkill", "/PID", str(window.pid), "/T", "/F"], capture_output=True)
     if "Sales growth" not in next(PROJECT.glob("*.SemanticModel/definition/tables/Sales.tmdl")).read_text(encoding="utf-8-sig"):
         raise RuntimeError("The new measure was not written")
 
@@ -350,13 +370,16 @@ def step_reopen():
 
 
 def step_after_pages():
-    if bridge("screenshot-all", "--output-dir", str(OUT / "after"), "--settle", "4000").returncode:
-        raise RuntimeError("Could not capture the redesigned pages")
+    capture_pages("after")
 
 
 def step_show_page():
-    find(["District Monthly Sales"], types=("TabItem", "Button", "ListItem", "Text")).click_input()
-    time.sleep(12)
+    dismiss_popups()
+    main_window().set_focus()
+    click_containing(["district monthly sales"], timeout=20)
+    time.sleep(10)
+    dismiss_popups()
+    time.sleep(3)
 
 
 def step_query():
@@ -369,7 +392,7 @@ def step_query():
         raise RuntimeError("The new measure did not return a value")
 
 
-STEPS = [("open original", step_open), ("save as project", step_save_project), ("original pages", step_before_pages),
+STEPS = [("open original", step_open), ("show original page", step_show_page), ("save as project", step_save_project), ("original pages", step_before_pages),
          ("edit as code", step_edit), ("reopen project", step_reopen), ("redesigned pages", step_after_pages),
          ("show redesigned page", step_show_page), ("query new measure", step_query)]
 NEEDS_PROJECT = {"original pages", "edit as code", "reopen project", "redesigned pages", "show redesigned page", "query new measure"}
@@ -399,6 +422,7 @@ def main():
             log(f"== {name}")
             results["marks"].append({"step": name, "at": round(time.time() - film_start, 2)})
             try:
+                dismiss_popups()
                 action()
                 results["steps"].append({"step": name, "ok": True})
             except Exception as error:
