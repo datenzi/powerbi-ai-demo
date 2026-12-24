@@ -378,13 +378,38 @@ def step_after_pages():
     capture_pages("after")
 
 
+def close_tips():
+    """Close Power BI's own green and grey tips, using the Close button that belongs to each tip."""
+    for title in ("Optimize your report for mobile", "Collaborate and share"):
+        waiting = None
+        for item in main_window().descendants():
+            info = item.element_info
+            if info.control_type == "Text" and info.name == title and item.is_visible():
+                waiting = item.rectangle()
+            elif waiting and info.control_type == "Button" and info.name == "Close":
+                spot = item.rectangle()
+                if abs(spot.left - waiting.left) < 450 and abs(spot.top - waiting.top) < 80:
+                    log(f"  closing tip {title!r}")
+                    item.click_input()
+                    time.sleep(2)
+                break
+
+
 def step_show_page():
-    dismiss_popups()
     main_window().set_focus()
-    click_containing(["district monthly sales"], timeout=20)
-    time.sleep(10)
-    dismiss_popups()
-    time.sleep(3)
+    close_tips()
+    for _ in range(4):
+        dismiss_popups()
+        click_containing(["district monthly sales"], timeout=20)
+        time.sleep(5)
+        texts = {i.element_info.name for i in main_window().descendants(control_type="Text")}
+        if "Valery Ushakov" in " ".join(t for t in texts if t) or "FD - 01" in texts:
+            break
+    else:
+        raise RuntimeError("The District Monthly Sales page did not open")
+    ctypes.windll.user32.SetCursorPos(1500, 990)
+    close_tips()
+    time.sleep(12)
 
 
 def step_query():

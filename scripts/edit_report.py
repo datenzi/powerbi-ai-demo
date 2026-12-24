@@ -51,29 +51,39 @@ def redesign(report):
     line["position"].update(y=228, height=360)
     save(visuals / LINE / "visual.json", line)
 
+    variance = {"Measure": {"Expression": {"SourceRef": {"Entity": "Sales"}}, "Property": "Total Sales Var"}}
     bar = load(visuals / BAR / "visual.json")
     bar["position"].update(y=612, height=388)
-    title = bar["visual"].setdefault("visualContainerObjects", {}).setdefault("title", [{"properties": {}}])
-    title[0]["properties"]["text"] = lit("'Which stores drive the change?'")
-    title[0]["properties"]["fontColor"] = colour("#0B3954")
+    state = bar["visual"]["query"]["queryState"]
+    state["Category"]["projections"] = [p for p in state["Category"]["projections"] if p["queryRef"] == "Store.Name"]
+    state["Y"]["projections"] = [{"field": variance, "queryRef": "Sales.Total Sales Var",
+                                  "nativeQueryRef": "Total Sales Var"}]
+    state["Tooltips"]["projections"] = [p for p in state["Tooltips"]["projections"] if p["queryRef"] in
+                                        ("Sales.Total Sales Var %", "Sales.This Year Sales", "Sales.Last Year Sales")]
+    bar["visual"]["query"]["sortDefinition"] = {"sort": [{"field": variance, "direction": "Ascending"}]}
+    bar["visual"]["objects"].pop("error", None)
+    container = bar["visual"]["visualContainerObjects"]
+    container.pop("visualTooltip", None)
+    container["title"][0]["properties"].update(text=lit("'Which stores drive the change?'"), fontColor=colour("#0B3954"))
+    container["subTitle"][0]["properties"]["text"] = lit("'Sales against last year by store, biggest falls first'")
     save(visuals / BAR / "visual.json", bar)
 
     field = {"Measure": {"Expression": {"SourceRef": {"Entity": "Sales"}}, "Property": MEASURE}}
     container = {
-        "title": [{"properties": {"show": lit("true"), "text": lit("'Headline'"), "fontColor": colour("#FFFFFF")}}],
+        "title": [{"properties": {"show": lit("true"), "text": lit("'Total sales, all districts'"), "fontColor": colour("#FFFFFF")}}],
         "background": [{"properties": {"show": lit("true"), "color": colour("#0B3954"), "transparency": lit("0D")}}],
     }
     save(visuals / CARD / "visual.json", {
         "$schema": line["$schema"],
         "name": CARD,
-        "position": {"x": line["position"]["x"], "y": 100, "z": 9000, "height": 112,
+        "position": {"x": line["position"]["x"], "y": 84, "z": 9000, "height": 132,
                      "width": line["position"]["width"], "tabOrder": 9000},
         "visual": {
             "visualType": "card",
             "query": {"queryState": {"Values": {"projections": [
                 {"field": field, "queryRef": f"Sales.{MEASURE}", "nativeQueryRef": MEASURE}]}}},
             "objects": {
-                "labels": [{"properties": {"color": colour("#FFFFFF"), "fontSize": lit("30D")}}],
+                "labels": [{"properties": {"color": colour("#FFFFFF"), "fontSize": lit("28D")}}],
                 "categoryLabels": [{"properties": {"show": lit("false")}}],
             },
             "visualContainerObjects": container,
@@ -88,8 +98,8 @@ def main():
     add_measure(model)
     print(f"DAX       added measure '{MEASURE}'")
     redesign(report)
-    print("Layout    charts moved, headline card added")
-    print("Format    new title and colours")
+    print("Layout    headline card added, charts moved")
+    print("Format    bars now show the change, not the total")
 
 
 if __name__ == "__main__":
