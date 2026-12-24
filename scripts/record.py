@@ -252,6 +252,18 @@ def click_containing(words, timeout=12):
     raise RuntimeError(f"Could not find a control containing any of {words}")
 
 
+def wait_for_dialog(seconds):
+    end = time.time() + seconds
+    while time.time() < end:
+        if save_dialogs():
+            return True
+        time.sleep(1)
+    every = [(d.window_text(), d.process_id()) for d in Desktop(backend="win32").windows(class_name="#32770")]
+    if every:
+        log(f"  other dialogs on screen: {every}")
+    return False
+
+
 def open_save_as():
     """F12 opens a short save box; its last button leads to the full Save as page, then the Windows dialog."""
     before = control_names()
@@ -264,11 +276,25 @@ def open_save_as():
         time.sleep(6)
         log_new(before, "Find more locations")
         snapshot("save-as-page")
-    if not save_dialogs():
-        click_containing(["browse this device", "browse for", "this device", "browse"])
-        time.sleep(6)
-        log_new(before, "Browse")
-        snapshot("save-as-browse")
+    for way in ("click", "invoke", "keyboard"):
+        if wait_for_dialog(2):
+            break
+        button = find(["Browse this device"], types=("Button",), timeout=10)
+        log(f"  Browse this device by {way}: {button.rectangle()}")
+        try:
+            if way == "click":
+                button.click_input()
+            elif way == "invoke":
+                button.invoke()
+            else:
+                button.set_focus()
+                send_keys("{ENTER}")
+        except Exception as error:
+            log(f"  {way} failed: {error}")
+        if wait_for_dialog(20):
+            break
+        snapshot(f"browse-by-{way}")
+    log_new(before, "Browse")
     dialogs = save_dialogs()
     if not dialogs:
         raise RuntimeError("The Windows save dialog did not appear")
