@@ -113,37 +113,70 @@ def find(names, types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink",
     raise RuntimeError(f"Could not find any of {names} on screen")
 
 
-def open_report(path, settle=25):
+def describe_screen(limit=60):
+    """Print the windows and named controls on screen, so a failure can be understood from the log."""
+    for window in Desktop(backend="uia").windows():
+        try:
+            log(f"  window {window.window_text()!r} [{window.element_info.class_name}] {window.rectangle()}")
+            if window.element_info.class_name in ("Shell_TrayWnd", "Progman"):
+                continue
+            shown = 0
+            for item in window.descendants():
+                info = item.element_info
+                if info.name and info.control_type != "Image":
+                    log(f"    {info.control_type}: {info.name[:90]!r} id={info.automation_id!r}")
+                    shown += 1
+                    if shown >= limit:
+                        break
+        except Exception as error:
+            log(f"    (unreadable: {error})")
+
+
+def report_ready(path):
+    """Ask Power BI Desktop itself whether this report is open and ready."""
+    run = subprocess.run([*BRIDGE, "status"], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    text = run.stdout + run.stderr
+    ready = run.returncode == 0 and path.stem.lower() in text.lower() and "not_connected" not in text \
+        and "not ready" not in text.lower()
+    return ready, text.strip()
+
+
+def open_report(path, settle=20):
     subprocess.Popen([str(EXE), str(path)])
-    end = time.time() + 300
-    while time.time() < end:
-        window = main_window()
-        if window and path.stem in window.window_text():
+    begin, described, last = time.time(), 0, ""
+    while time.time() < begin + 420:
+        time.sleep(8)
+        dismiss_popups()
+        ready, text = report_ready(path)
+        if text != last:
+            log(f"bridge status: {text[:900]}")
+            last = text
+        if ready:
             break
-        time.sleep(3)
+        if time.time() - begin > 60 * (described + 1) and described < 3:
+            described += 1
+            describe_screen()
     else:
-        raise RuntimeError(f"Power BI Desktop did not show {path.name} within 5 minutes")
-    time.sleep(settle)
-    dismiss_popups()
+        raise RuntimeError(f"Power BI Desktop did not finish opening {path.name} within 7 minutes")
     window = main_window()
-    window.set_focus()
-    window.maximize()
-    time.sleep(3)
+    if window:
+        window.set_focus()
+        window.maximize()
+    time.sleep(settle)
 
 
 def dismiss_popups():
     """Close sign-in and welcome windows. The report itself is never touched."""
-    for _ in range(4):
-        snapshot("popup-check")
+    for _ in range(3):
+        main = main_window()
         try:
-            button = find(NUISANCES, types=("Button",), timeout=3)
+            button = find(NUISANCES, types=("Button",), timeout=1)
         except RuntimeError:
             return
-        window = main_window()
-        if button.element_info.name in ("Close", "Cancel") and window and \
-                button.top_level_parent().handle == window.handle:
+        if button.element_info.name in ("Close", "Cancel") and main and \
+                button.top_level_parent().handle == main.handle:
             return  # never press the main window's own close button
-        log(f"closing pop-up with {button.element_info.name!r}")
+        log(f"closing pop-up with {button.element_info.name!r} in {button.top_level_parent().window_text()!r}")
         button.click_input()
         time.sleep(3)
 
@@ -258,6 +291,10 @@ def main():
     failed = set()
     try:
         for name, action in STEPS:
+            if "open original" in failed:
+                results["steps"].append({"step": name, "ok": False, "error": "skipped: report did not open"})
+                failed.add(name)
+                continue
             if name in NEEDS_PROJECT and "save as project" in failed:
                 results["steps"].append({"step": name, "ok": False, "error": "skipped: no saved project"})
                 failed.add(name)
@@ -271,6 +308,7 @@ def main():
                 traceback.print_exc()
                 failed.add(name)
                 results["steps"].append({"step": name, "ok": False, "error": str(error)})
+                describe_screen()
             snapshot(name.replace(" ", "-") + ("-FAILED" if name in failed else ""))
     finally:
         results["marks"].append({"step": "end", "at": round(time.time() - film_start, 2)})
