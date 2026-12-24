@@ -233,30 +233,40 @@ def log_new(before, what):
         log(f"  after {what}: {control}")
 
 
+def click_containing(words, timeout=12):
+    """Click the first Power BI control whose name contains one of these phrases."""
+    end = time.time() + timeout
+    while time.time() < end:
+        for window in desktop_windows():
+            for item in window.descendants():
+                try:
+                    name = (item.element_info.name or "").lower()
+                    if item.element_info.control_type in ("Button", "MenuItem", "ListItem", "Hyperlink", "TabItem") \
+                            and any(w in name for w in words) and item.is_visible():
+                        log(f"  clicking {item.element_info.name!r}")
+                        item.click_input()
+                        return
+                except Exception:
+                    continue
+        time.sleep(1)
+    raise RuntimeError(f"Could not find a control containing any of {words}")
+
+
 def open_save_as():
-    """File > Save as, then the Windows save dialog. Falls back to the F12 shortcut."""
+    """F12 opens a short save box; its last button leads to the full Save as page, then the Windows dialog."""
     before = control_names()
-    file_tab = next(i for i in main_window().descendants(control_type="TabItem")
-                    if i.element_info.automation_id == "Ribbon-file")
-    file_tab.click_input()
+    main_window().set_focus()
+    send_keys("{F12}")
     time.sleep(5)
-    log_new(before, "File")
-    snapshot("file-menu")
-    try:
-        find(["Save as", "Save As"], types=("Button", "MenuItem", "TabItem", "ListItem", "Hyperlink", "Text",
-                                          "Custom", "Group", "TreeItem", "DataItem"), timeout=6).click_input()
-    except RuntimeError:
-        log("no 'Save as' item found; trying F12")
-        send_keys("{ESC}")
-        time.sleep(2)
-        main_window().set_focus()
-        send_keys("{F12}")
-    time.sleep(6)
-    log_new(before, "Save as")
-    snapshot("save-as")
+    snapshot("save-box")
     if not save_dialogs():
-        find(["Browse this device", "Browse", "This device", "Browse for a location"], timeout=8).click_input()
-        time.sleep(5)
+        click_containing(["find more locations"])
+        time.sleep(6)
+        log_new(before, "Find more locations")
+        snapshot("save-as-page")
+    if not save_dialogs():
+        click_containing(["browse this device", "browse for", "this device", "browse"])
+        time.sleep(6)
         log_new(before, "Browse")
         snapshot("save-as-browse")
     dialogs = save_dialogs()
